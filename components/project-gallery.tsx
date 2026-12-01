@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { BracketsCurly, Database, Kanban } from '@phosphor-icons/react';
 import { categories, categoryLabels, projects, type Project, type Category } from '@/data/portfolio';
 export function ProjectVisual({ project }: { project: Project }) {
-  const preview = project.id === 'afroatlas' ? 'afroatlas-apercu.webp' : project.id === 'portfolio' ? 'portfolio-apercu.webp' : null;
+  const preview = project.id === 'cameroun-decouverte' ? 'cameroun-decouverte-apercu.webp' : project.id === 'afroatlas' ? 'afroatlas-apercu.webp' : project.id === 'portfolio' ? 'portfolio-apercu.webp' : null;
   if (preview) return <img className="project-preview" src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/assets/images/${preview}`} width="1200" height="675" alt={`Aperçu du site ${project.name}`} loading="lazy" />;
   const Icon = project.visual === 'data' ? Database : project.visual === 'plan' ? Kanban : BracketsCurly;
   return <div className={`project-visual visual-${project.visual}`}><div><span className="visual-caption">{project.category}</span><strong>{project.id === 'java-report' ? 'Java, en pratique.' : project.name}</strong></div><Icon size={56} weight="duotone" aria-hidden="true" /></div>;
