@@ -45,3 +45,10 @@
 - `portfolio-apercu.webp` : capture de la prévisualisation locale du portfolio mis à jour le 11 novembre 2026.
 - Captures effectuées dans Microsoft Edge avec l’accord de l’utilisateur ; conversion WebP, format 16:9. Les captures illustrent les interfaces réelles, sans ajouter de fonctions fictives.
 - Aucune image générée par IA ajoutée dans cette mise à jour.
+
+## Aperçu BureauClair — 6 décembre 2026
+
+- Fichier : `public/assets/images/bureauclair-apercu.webp`.
+- Capture réelle de https://minlangrayan-ship-i.github.io/bureauclair/, réalisée dans Microsoft Edge le 6 décembre 2026, puis redimensionnée en 1200 × 675 et convertie en WebP.
+- Cet aperçu documente l’interface du projet de Frederic Rayan Minlang Ngba, développé avec assistance IA. Les visuels, marques et ressources intégrés à BureauClair conservent leurs droits respectifs ; cette capture n’accorde aucune licence supplémentaire sur ces éléments.
+- La présentation décrit une version pilote : la transcription locale reste expérimentale et la génération automatique de comptes rendus par IA n’est pas activée.
