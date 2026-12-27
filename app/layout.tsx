@@ -3,7 +3,7 @@ import { portfolio } from '@/data/portfolio';
 import './globals.css';
 const rawUrl = process.env.NEXT_PUBLIC_SITE_URL;
 export const siteUrl = rawUrl ? new URL(rawUrl).href : undefined;
-const description = 'Rayan Minlang, élève-ingénieur en informatique à 3iL Ingénieurs et étudiant-entrepreneur (SNEE). Java, Python, SQL et gestion de projet. Recherche d’alternance 2026-2027, cap sur l’IA et la Data.';
+const description = 'Rayan Minlang, élève-ingénieur en informatique à 3iL Ingénieurs et étudiant-entrepreneur (SNEE). Java, Python, SQL et gestion de projet. Recherche une alternance pour septembre 2027 en data, IA et gestion de projet.';
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   title: 'Rayan Minlang | Élève-ingénieur informatique · Alternance IA & Data', description,
