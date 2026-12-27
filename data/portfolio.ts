@@ -82,8 +82,8 @@ export const portfolio = {
         ],
       },
       {
-        project: 'Shopyia · ALQAVYA', model: 'Claude Haiku (Anthropic)', kind: 'Modèle de langage · appelé par API',
-        choice: 'Shopyia est l’assistante de vente de ma marketplace ALQAVYA, en développement et pas encore en ligne. Elle cherche d’abord dans des fiches d’aide adaptées au rôle de la personne (client, vendeur, administrateur…), Claude rédige ensuite la réponse, puis un contrôle vérifie prix, numéros, liens et langue avant de l’afficher.',
+        project: 'Assistant de vente · projet entrepreneurial en cours', model: 'Claude Haiku (Anthropic)', kind: 'Modèle de langage · appelé par API',
+        choice: 'Dans un projet entrepreneurial que je garde encore discret, j’ai branché un modèle de langage sur un assistant de vente. Il s’appuie d’abord sur des fiches d’aide et sur les données du site, rédige la réponse, puis un contrôle vérifie les prix, les numéros et les liens avant de l’afficher.',
         metricsTitle: 'Essai sur 150 questions types',
         metrics: [{ label: 'pannes', value: '0' }, { label: 'premier mot', value: '≈ 1 s' }, { label: 'réponses par Claude', value: '81' }, { label: 'réponses par les règles', value: '68' }],
         lessons: [
