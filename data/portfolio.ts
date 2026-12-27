@@ -1,5 +1,6 @@
 export type Category = 'Software' | 'Data' | 'IA' | 'Git' | 'Database' | 'Project Management' | 'Entrepreneurship';
-export type Project = { id: string; name: string; description: string; category: Category; status: string; technologies: string[]; role: string; learning: string[]; features?: string[]; outcome?: string[]; stage?: string; pitch?: string; featuredInitiative?: boolean; github: string | null; demo: string | null; visual: 'code' | 'data' | 'plan' | 'idea'; published?: boolean };
+export type Project = { id: string; name: string; description: string; category: Category; status: string; technologies: string[]; role: string; learning: string[]; features?: string[]; outcome?: string[]; stage?: string; pitch?: string; featuredInitiative?: boolean; github: string | null; demo: string | null; visual: 'code' | 'data' | 'plan' | 'idea'; published?: boolean; caseStudy?: CaseStudyStep[] };
+export type CaseStudyStep = { title: string; text: string; points?: string[] };
 export const portfolio = {
   name: 'Rayan Minlang', initials: 'RM', school: '3iL Ingénieurs',
   title: 'Élève-ingénieur en informatique · 3iL Ingénieurs', location: 'Limoges, France',
@@ -66,6 +67,34 @@ export const portfolio = {
   ],
   management: { intro: 'Ma formation en gestion de projet complète mon parcours technique. Elle m’aide à structurer le travail, comprendre les contraintes et suivre la progression d’un projet.', steps: ['Structurer les tâches', 'Définir les dépendances', 'Affecter les ressources', 'Suivre les échéances'], skills: ['Ordonnancement', 'Suivi de performance', 'Notions de gestion', 'Notions de management'] },
   entrepreneur: { title: 'Statut National Étudiant-Entrepreneur', year: '2026 – 2027', issuer: 'Pépite Nord-Aquitain', document: '/assets/documents/attestation-snee-2026-2027-rayan-minlang.jpg', authority: 'Ministère de l’Enseignement supérieur, de la Recherche et de l’Espace', description: 'Statut délivré par le ministère de l’Enseignement supérieur aux étudiants qui développent un projet entrepreneurial en parallèle de leurs études. Il me permet de structurer mes initiatives, d’être accompagné par le Pépite et d’apprendre à transformer une idée en projet concret.' },
+  aiLearning: {
+    intro: 'Je vise une alternance en data. Dans deux projets, j’ai intégré un modèle d’IA, et à chaque fois la vraie question n’était pas « est-ce que ça marche ? » mais « comment je le prouve ? ». Mesurer, comparer, lire les erreurs : c’est ce travail sur les données qui me donne envie de me spécialiser.',
+    cases: [
+      {
+        project: 'BureauClair', model: 'Whisper (OpenAI)', kind: 'Reconnaissance vocale · exécutée dans le navigateur',
+        choice: 'Les applications de transcription payantes traitent l’audio sur leurs serveurs. Moi, je voulais que les données restent dans la machine de l’utilisateur : le modèle tourne donc dans le navigateur, en WebAssembly, sans rien envoyer.',
+        metricsTitle: 'Taux de mots faux (WER), 25 phrases françaises du jeu FLEURS',
+        metrics: [{ label: 'tiny', value: '170 %' }, { label: 'base', value: '32 %' }, { label: 'small', value: '14 %', chosen: true }, { label: 'large-v3-turbo', value: '9 %' }],
+        lessons: [
+          'Un modèle se choisit sur une mesure, pas sur son nom : le plus petit invente des phrases entières.',
+          'Le plus précis n’est pas forcément le bon : il doit tenir dans la machine de l’utilisateur. J’ai retenu small.',
+          'En local, la vitesse dépend de la qualité de la machine qui transcrit. C’est le prix de la confidentialité.',
+        ],
+      },
+      {
+        project: 'Shopyia · ALQAVYA', model: 'Claude Haiku (Anthropic)', kind: 'Modèle de langage · appelé par API',
+        choice: 'Shopyia est l’assistante de vente de ma marketplace ALQAVYA, en développement et pas encore en ligne. Elle cherche d’abord dans des fiches d’aide adaptées au rôle de la personne (client, vendeur, administrateur…), Claude rédige ensuite la réponse, puis un contrôle vérifie prix, numéros, liens et langue avant de l’afficher.',
+        metricsTitle: 'Essai sur 150 questions types',
+        metrics: [{ label: 'pannes', value: '0' }, { label: 'premier mot', value: '≈ 1 s' }, { label: 'réponses par Claude', value: '81' }, { label: 'réponses par les règles', value: '68' }],
+        lessons: [
+          'Un jeu de questions fixe permet de comparer deux versions avec des chiffres : il a montré que mes anciennes règles répondaient souvent de façon robotique ou hors sujet.',
+          'Un modèle de langage doit s’appuyer sur les vraies données du site, sinon il invente. La vérification après coup reste indispensable.',
+          'Une IA payante se pilote aussi par le coût : le modèle le moins cher qui suffit, et un plafond de dépense de 0,50 $ par jour, jamais atteint pendant l’essai.',
+        ],
+      },
+    ],
+    method: 'Je ne le cache pas : le code de ces projets est écrit avec un assistant IA de programmation. Mon travail, c’est de définir le besoin, choisir l’architecture, préparer les tests, lire les résultats et décider de ce qui part en ligne. Si vous me demandez comment j’ai fait, je vous l’explique.',
+  },
   interests: ['Intelligence Artificielle', 'Data', 'Software Engineering', 'Innovation', 'Automatisation', 'Entrepreneuriat'],
   activities: [ { title: 'Basket-ball', text: 'Esprit d’équipe et engagement collectif.', symbol: '↗' }, { title: 'Éloquence', text: 'Concours, prise de parole et pitchs de projets.', symbol: '“' }, { title: 'Lecture', text: 'Curiosité et ouverture à de nouvelles idées.', symbol: '≡' }, { title: 'Projets étudiants', text: 'Collaboration et résolution de problèmes.', symbol: '⌘' } ],
   experiences: [] as { title: string; organization: string; date: string; description: string }[],
@@ -77,19 +106,53 @@ export const projects: Project[] = [
     id: 'bureauclair', name: 'BureauClair', category: 'Software', published: true,
     featuredInitiative: true, stage: 'Version pilote en ligne', status: 'Application PWA · version pilote',
     pitch: 'Aider les professionnels administratifs à résoudre une difficulté bureautique, apprendre par la pratique et mieux utiliser l’IA.',
-    description: 'Une application sans compte obligatoire pour apprendre Windows et Office : guides pas à pas, exercices corrigés, vidéos YouTube et prompts personnalisables. Un studio expérimental permet de transcrire localement des enregistrements.',
-    technologies: ['React', 'TypeScript', 'Vite', 'PWA', 'Transformers.js'],
-    role: 'Créateur du projet : analyse des besoins, cadrage des parcours, structuration des contenus et pilotage du développement avec assistance IA, jusqu’aux tests et à la publication. Évaluation des limites de la transcription et des modèles locaux.',
+    description: 'Une application web sans compte pour secrétaires et agents administratifs : guides « où cliquer » pour Windows et Office, exercices corrigés, et un studio qui transcrit les réunions directement dans le navigateur, sans envoyer l’audio sur un serveur.',
+    technologies: ['React 19', 'TypeScript', 'Vite', 'PWA (Workbox)', 'Transformers.js', 'Whisper', 'WebAssembly', 'Web Workers', 'Playwright', 'GitHub Actions'],
+    role: 'Créateur et chef de projet : analyse du besoin, choix de l’architecture « tout sur l’appareil », rédaction et relecture des guides, mesure de la qualité des modèles, recette et décision de chaque mise en ligne. Le code est écrit avec un assistant IA de programmation que je pilote : je fixe la demande, je relis, je teste dans le navigateur et je valide.',
     features: [
-      'Recherche de tâches et guides Windows, Word, Excel, PowerPoint et Outlook',
-      'Exercices interactifs avec correction, réinitialisation et fichiers d’entraînement',
-      'Vidéos YouTube intégrées au clic, avec filtres par logiciel et durée',
-      'Prompts personnalisables, atelier IA et articles sur les pratiques professionnelles',
-      'Transcription locale expérimentale, correction et exports TXT / DOCX ; compte rendu automatique par IA non activé',
-      'Interface responsive, thèmes clair et sombre et fonctions PWA',
+      'Accueil par tâche (« Que voulez-vous faire ? ») et 34 guides pas à pas pour Windows, Word, Excel, PowerPoint et Outlook',
+      'Repères visuels « où cliquer » générés à partir d’une syntaxe Markdown maison',
+      'Exercices avec fichiers d’entraînement, correction et réinitialisation',
+      'Transcription de réunions jusqu’à 1 heure, texte affiché au fur et à mesure, exports TXT et DOCX',
+      'Vidéos YouTube chargées seulement au clic (youtube-nocookie), filtres par logiciel et durée',
+      'Installable comme une application (PWA), thèmes clair et sombre, interface responsive',
     ],
-    outcome: ['23 guides et 14 articles publiés', '9 références vidéo et des exercices téléchargeables', 'Version pilote publique ; transcription et usages réels à approfondir'],
-    learning: ['Conception de parcours pédagogiques', 'Composants React et typage TypeScript', 'IA locale et confidentialité', 'Tests navigateur et déploiement GitHub Pages'],
+    caseStudy: [
+      { title: 'Le problème de départ', text: 'Une secrétaire pressée ne lit pas un tutoriel de dix pages : elle veut savoir où cliquer. Et les applications de transcription payantes envoient l’audio des réunions sur leurs serveurs. Moi, je voulais que les données restent dans la machine de l’utilisateur. D’où deux règles : des guides très courts, et une transcription qui se fait entièrement dans le navigateur.' },
+      { title: 'Architecture de l’application', text: 'Une application monopage, sans serveur ni base de données, hébergée gratuitement sur GitHub Pages.', points: [
+        'React 19 et TypeScript, compilés et découpés en modules par Vite 7',
+        'Navigation avec React Router 7 en mode « hash » sur GitHub Pages, qui ne sait pas réécrire les adresses côté serveur',
+        'Contenu écrit en Markdown (34 guides, 14 articles), converti en HTML avec marked puis nettoyé avec DOMPurify contre l’injection de code',
+        'Une syntaxe maison, par exemple « ::: repere Données > Trier », transformée en schéma du chemin de clics',
+        'PWA avec vite-plugin-pwa et Workbox : les pages sont mises en cache pour fonctionner hors ligne ; le moteur de transcription, trop lourd, en est exclu',
+      ] },
+      { title: 'La transcription dans le navigateur', text: 'Le cœur technique du projet : faire tourner un modèle de reconnaissance vocale sur l’appareil de la personne.', points: [
+        'Modèle Whisper d’OpenAI, versions small (« Précise ») et base (« Légère »), quantifiées en 8 bits pour réduire leur taille',
+        'Exécution avec Transformers.js 3.8.1, qui s’appuie sur ONNX Runtime compilé en WebAssembly ; révisions des modèles figées pour un résultat reproductible',
+        'Calcul dans un Web Worker, pour que la page reste utilisable pendant la transcription',
+        'Audio décodé avec la Web Audio API directement en mono à 16 kHz, le format attendu par Whisper : environ 230 Mo de mémoire pour une heure, au lieu d’environ 1,4 Go en 48 kHz stéréo',
+        'Découpage en passages de 30 secondes : le texte de chaque passage s’affiche dès qu’il est prêt, avec l’avancement et le temps restant',
+        'Wake Lock API pour empêcher l’écran de se mettre en veille pendant le calcul ; export Word généré dans le navigateur avec la bibliothèque docx',
+      ] },
+      { title: 'Mesurer avant de choisir', text: 'Avant de choisir, j’ai fait mesurer le taux de mots faux (WER) de chaque modèle sur 25 phrases françaises lues, tirées du jeu de données public FLEURS, puis j’ai tranché à partir des chiffres.', points: [
+        'whisper-tiny : 170 % de mots faux, il invente des phrases entières, donc retiré',
+        'whisper-base : 32 %, gardé comme option légère',
+        'whisper-small : 14 %, choisi par défaut',
+        'whisper-large-v3-turbo : 9 %, le plus précis, mais beaucoup trop lourd à télécharger dans un navigateur',
+      ] },
+      { title: 'Confidentialité et sécurité', text: 'Le fichier audio, la transcription et les notes restent dans la mémoire de la page. Seuls les fichiers du modèle sont téléchargés depuis Hugging Face. Aucun compte, aucune base de données : seul le choix du thème est gardé dans le navigateur.', points: [
+        'Politique de sécurité du contenu (CSP) ajoutée à la compilation : la page ne peut se connecter qu’à Hugging Face et n’exécute que ses propres scripts et ceux du lecteur YouTube',
+        'Vidéos YouTube chargées uniquement après un clic, depuis le domaine youtube-nocookie',
+      ] },
+      { title: 'Tests et mise en ligne', text: 'Chaque modification passe par des tests automatiques avant d’être publiée.', points: [
+        'Tests unitaires avec Vitest : recherche de tâches (accents, fautes de frappe comme « exel »), validation des fichiers audio, contenus et exercices',
+        'Tests de bout en bout avec Playwright dans Chromium, dont un contrôle d’accessibilité automatique avec axe-core',
+        'GitHub Actions lance les tests à chaque envoi de code ; la publication sur GitHub Pages est déclenchée à la main, après relecture',
+      ] },
+      { title: 'Limites et suite', text: 'La transcription tourne sur le processeur avec un seul fil d’exécution : une longue réunion prend du temps sur un ordinateur modeste. Les pistes suivantes sont l’accélération par WebGPU, déjà essayée dans un banc de test, et un compte rendu automatique par un petit modèle de langage (Qwen2.5 0,5B) prototypé mais pas encore activé.' },
+    ],
+    outcome: ['Version pilote publique en ligne sur GitHub Pages', '34 guides, 14 articles et des exercices téléchargeables', 'Transcription locale d’enregistrements jusqu’à 1 heure, avec un modèle choisi sur mesure'],
+    learning: ['IA embarquée dans le navigateur', 'Évaluation de modèles (WER)', 'React et TypeScript', 'Web Workers et WebAssembly', 'Sécurité web (CSP, nettoyage HTML)', 'Tests automatisés et CI', 'Conception de parcours pédagogiques'],
     github: 'https://github.com/minlangrayan-ship-i/bureauclair',
     demo: 'https://minlangrayan-ship-i.github.io/bureauclair/', visual: 'code',
   },
