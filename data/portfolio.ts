@@ -13,10 +13,10 @@ export const portfolio = {
   availability: 'Alternance recherchée · rentrée de septembre 2027',
   photo: '/assets/images/rayan-minlang.jpg',
   highlights: [{ value: '195', label: 'fiches produits sur AfroAtlas' }, { value: '28', label: 'pays au catalogue' }, { value: '3', label: 'langues : FR · EN · AR' }],
-  cvPositioning: 'CV principal · Hybride Data & Gestion de projet',
+  cvPositioning: 'CV principal · Technique Data & Logiciel',
   targetedCvs: [
     { label: 'Management de projet IT', file: '/assets/cv/rayan-minlang-cv-gestion-projet-it.pdf' },
-    { label: 'Technique Data & Logiciel', file: '/assets/cv/rayan-minlang-cv-data-developpement.pdf' },
+    { label: 'Hybride Data & Gestion de projet', file: '/assets/cv/rayan-minlang-cv.pdf' },
   ],
   eloquence: {
     title: 'Concours d’Éloquence – Collège F.X. Vogt',
@@ -33,7 +33,7 @@ export const portfolio = {
       { title: 'Présenter au public', text: 'Porter son texte devant un public lors des sélections.' },
     ],
   },
-  contact: { email: 'minlangrayan@gmail.com' as string | null, linkedin: 'https://www.linkedin.com/in/frederic-rayan-minlang-ngba-381938348' as string | null, github: 'https://github.com/minlangrayan-ship-i' as string | null, cv: '/assets/cv/rayan-minlang-cv.pdf' as string | null },
+  contact: { email: 'minlangrayan@gmail.com' as string | null, linkedin: 'https://www.linkedin.com/in/frederic-rayan-minlang-ngba-381938348' as string | null, github: 'https://github.com/minlangrayan-ship-i' as string | null, cv: '/assets/cv/rayan-minlang-cv-data-developpement.pdf' as string | null },
   opportunity: { description: 'Je cherche une équipe auprès de laquelle contribuer au développement logiciel et approfondir mes compétences. Ma formation en gestion de projet apporte une attention aux tâches, aux dépendances et aux délais.', domains: ['Data', 'Intelligence artificielle', 'Gestion de projet'], rhythm: 'Début : rentrée de septembre 2027. Rythme à convenir selon les modalités de 3iL.' },
   engineeringJourney: [
     { title: 'Bac informatique', status: 'Étape achevée', state: 'complete', description: 'SQL, UML, web (HTML, CSS, JavaScript), réseau et sécurité : l’informatique depuis la première.' },

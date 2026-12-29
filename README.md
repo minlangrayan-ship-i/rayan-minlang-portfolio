@@ -17,7 +17,7 @@ Ouvrir http://localhost:3000. Vérifications : `npm run typecheck` et `npm run b
 
 ## Données
 
-Modifier `data/portfolio.ts` pour les coordonnées, bio, formations, compétences, projets et étapes de progression. Un projet apparaît dans la galerie seulement si `published: true`. Les pistes non documentées restent dans les données. Le CV principal Data & Gestion de projet est dans `public/assets/cv/rayan-minlang-cv.pdf`. La référence `contact.cv` est relative à la racine ; les boutons ajoutent automatiquement le préfixe de déploiement.
+Modifier `data/portfolio.ts` pour les coordonnées, bio, formations, compétences, projets et étapes de progression. Un projet apparaît dans la galerie seulement si `published: true`. Les pistes non documentées restent dans les données. Le CV principal Technique Data & Logiciel est dans `public/assets/cv/rayan-minlang-cv-data-developpement.pdf`. La référence `contact.cv` est relative à la racine ; les boutons ajoutent automatiquement le préfixe de déploiement.
 
 Le formulaire prépare un email dans la messagerie du visiteur, qui doit valider l’envoi. Aucun message n’est transmis par un serveur du portfolio et aucune donnée de formulaire n’y est stockée.
 
